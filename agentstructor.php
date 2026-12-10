@@ -6,7 +6,7 @@
  * Plugin URI:        https://agentstructor.com
  * Description:       Give AI agents real WordPress work. They run in the background and only come back when something needs your OK. Built with safety controls.
  * Version:           4.4.0
- * Requires at least: 6.4
+ * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            AgentStructor Team
  * Author URI:        https://profiles.wordpress.org/agenticplugin/
