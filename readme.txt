@@ -1,7 +1,7 @@
 === AgentStructor – Build and Train Your Own AI Agents ===
 Contributors: agenticplugin
 Tags: ai, ai agents, automation, ai assistant, mcp
-Requires at least: 6.4
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
 Stable tag: 4.4.0
@@ -71,7 +71,7 @@ Save a conversation as a skill, teach a task by demonstrating it once, or write 
 
 = Minimum Requirements =
 
-* WordPress 6.4 or higher (6.9+ recommended for native AI Abilities API support)
+* WordPress 6.6 or higher (6.9+ recommended for native AI Abilities API support)
 * PHP 8.2 or higher
 * MySQL 8.0 or MariaDB 10.6+
 
