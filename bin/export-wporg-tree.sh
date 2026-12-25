@@ -99,10 +99,28 @@ if [[ -n "$BAD_NAMES" ]]; then
 		rm -rf "${DEST:?}/${bad#./}"
 	done <<< "$BAD_NAMES"
 fi
-# Third-party packages sometimes ship their own test suites and docs.
-# They are never loaded by the plugin, so keep them out of the WP.org zip.
+# Third-party packages ship their own test suites, docs, examples and
+# static-analysis config. None of it is ever loaded by the plugin, so keep it
+# all out of the WP.org zip — the 14-Nov review flagged vendor tests/docs and
+# the reply commits to removing them, so this must be comprehensive (any
+# depth under vendor, not just the package root). Licence files are left alone.
 if [[ -d "$DEST/vendor" ]]; then
-	find "$DEST/vendor" -mindepth 3 -maxdepth 3 -type d \( -iname tests -o -iname test -o -iname docs -o -iname .github \) -prune -exec rm -rf {} +
+	find "$DEST/vendor" -type d \
+		\( -iname tests -o -iname test -o -iname docs -o -iname doc \
+		   -o -iname examples -o -iname example -o -iname guides \
+		   -o -iname benchmark -o -iname benchmarks \
+		   -o -iname phpstan -o -name .github -o -name .git \
+		   -o -name .phpdoc -o -name .phive \) \
+		-prune -exec rm -rf {} +
+	find "$DEST/vendor" -type f \
+		\( -iname 'phpunit.xml*' -o -iname 'psalm.xml*' -o -iname 'phpstan*.neon*' \
+		   -o -iname 'phpcs.xml*' -o -iname '.php-cs-fixer*' \
+		   -o -iname 'rector.php' -o -iname 'infection.json*' \
+		   -o -iname 'phpdoc*.xml' -o -iname 'phpbench.json' \
+		   -o -iname '.travis.yml' -o -iname '.scrutinizer.yml' \
+		   -o -iname 'codecov.yml' -o -iname '.styleci.yml' \
+		   -o -iname '.tool-versions' -o -iname 'extension.neon' \) \
+		-delete
 fi
 CASE_DUPES="$(cd "$DEST" && find . -mindepth 1 | tr '[:upper:]' '[:lower:]' | sort | uniq -d)"
 if [[ -n "$CASE_DUPES" ]]; then
