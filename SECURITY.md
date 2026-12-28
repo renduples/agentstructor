@@ -6,9 +6,8 @@ Agentic Tech LLC maintains AgentStructor. We take reports about the plugin's sec
 
 Please report privately. Do not open a public GitHub issue, forum post or pull request for a security problem.
 
-- **Patchstack (preferred):** [AgentStructor Vulnerability Disclosure Program](https://patchstack.com/database/vdp/4f108df7-e398-4bbb-bdc8-b4d93aa3cbc3). Patchstack helps with verification and CVE assignment and notifies us.
+- **GitHub (preferred):** use "Report a vulnerability" on this repository's **Security** tab ([private advisory](https://github.com/renduples/agentstructor/security/advisories/new)).
 - **Email:** security@agentic-plugin.com
-- **GitHub:** use "Report a vulnerability" on this repository's **Security** tab (private advisory).
 
 Include the affected version, the steps to reproduce, and the impact you observed. A proof of concept helps. Please do not test against sites you do not own.
 
